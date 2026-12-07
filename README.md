@@ -6,7 +6,7 @@
   </a>
 </p>
 
-Find a practical calculator for the numbers behind everyday decisions. [CalcDelta](https://calcdelta.com/) brings together **734 free online calculators across 33 categories**—including finance, health, math, unit conversion, cooking, home projects, travel, and more. Search by name or browse a category, enter your details, and see a result with its calculation explained.
+Find a practical calculator for the numbers behind everyday decisions. [CalcDelta](https://calcdelta.com/) brings together **691 free online calculators across 33 categories**—including finance, health, math, unit conversion, cooking, home projects, travel, and more. Search by name or browse a category, enter your details, and see a result with its calculation explained.
 
 This repository contains the searchable directory website and a catalog snapshot. It links to calculators on the CalcDelta website; it does not contain the calculator implementation.
 
@@ -106,13 +106,15 @@ The script reads `data/calculators/*.json` and refreshes this repository's `data
 
 ## Deploy
 
-This repository includes a GitHub Actions workflow for publishing to GitHub Pages from `main`. Enable Pages with GitHub Actions as the source to publish it; the Pages URL is not live yet. It can also be hosted on another static file service. There is no package install, build step, tracking script, or calculator API in this directory site.
+The live directory is published on GitHub Pages: **[Browse all CalcDelta calculators](https://hqzhon.github.io/calculators-awesome/)**.
+
+This repository includes a GitHub Actions workflow that publishes updates from `main`. The directory can also be hosted on another static file service. There is no package install, build step, tracking script, or calculator API in this directory site.
 
 ## Project and attribution
 
 The calculator product is [CalcDelta](https://calcdelta.com/), maintained by [Jackie Zhong](https://github.com/hqzhon). Its project repository is [github.com/hqzhon/calc](https://github.com/hqzhon). This repository hosts the separate directory site and catalog snapshot, not an independent calculator engine. CalcDelta's calculator implementation is not open source.
 
-The catalog snapshot in this repository lists 734 English calculators across 33 categories. Counts and calculator links can change as the catalog is refreshed.
+The catalog snapshot in this repository lists 691 English calculators across 33 categories. Counts and calculator links can change as the catalog is refreshed.
 
 [category-automotive]: https://calcdelta.com/automotive/
 [category-cleaning]: https://calcdelta.com/cleaning/

@@ -29,4 +29,19 @@ const records = fs.readdirSync(sourceDir)
 
 const output = path.join(repoDir, 'data', 'calculators.json');
 fs.writeFileSync(output, `${JSON.stringify(records)}\n`);
-console.log(`Updated ${records.length} calculator records in ${path.relative(repoDir, output)}`);
+const count = records.length;
+const categories = new Set(records.map(record => record.category)).size;
+const readme = path.join(repoDir, 'README.md');
+const index = path.join(repoDir, 'index.html');
+const readmeText = fs.readFileSync(readme, 'utf8')
+  .replace(/\d+ free online calculators across \d+ categories/, `${count} free online calculators across ${categories} categories`)
+  .replace(/Browse all \d+ calculator categories/, `Browse all ${categories} calculator categories`)
+  .replace(/lists \d+ English calculators across \d+ categories/, `lists ${count} English calculators across ${categories} categories`);
+const indexText = fs.readFileSync(index, 'utf8')
+  .replace(/index of \d+ free online calculators/, `index of ${count} free online calculators`)
+  .replace(/(<div class="art-sticker"><span>)\d+/, (_, prefix) => prefix + count)
+  .replace(/(id="total-count">)\d+/, (_, prefix) => prefix + count)
+  .replace(/( — )\d+ CATEGORIES/, (_, prefix) => prefix + categories + ' CATEGORIES');
+fs.writeFileSync(readme, readmeText);
+fs.writeFileSync(index, indexText);
+console.log(`Updated ${count} calculator records and directory counts across ${categories} categories.`);
